@@ -1,0 +1,72 @@
+/*
+ *  CMSIS Pack Debug Access Sequence Log
+ *  File        : C:\Users\Administrator\Desktop\blicode\ESP8266-WeChat\USER\Template_Sequences_0000.log
+ *  Created     : 13:04:04 (03/12/2024)
+ *  Device      : STM32F103C8
+ *  PDSC File   : C:/softwaredata/keilpacks/Keil/STM32F1xx_DFP/2.4.1/Keil.STM32F1xx_DFP.pdsc
+ *  Config File : C:\Users\Administrator\Desktop\blicode\ESP8266-WeChat\USER\DebugConfig\Target_1_STM32F103C8_1.0.0.dbgconf
+ *
+ */
+
+[13:04:04.321]  **********  Sequence "DebugDeviceUnlock"  (Context="Connect", Pname="", info="")
+[13:04:04.321]  
+[13:04:04.322]  <debugvars>
+[13:04:04.323]    // Pre-defined
+[13:04:04.323]    __protocol=0x00010002      (Protocol="SWD", SWJ-DP="True")
+[13:04:04.323]    __connection=0x00000202    (Connection Type="Flash", Reset Type="System Reset")
+[13:04:04.323]    __dp=0x00000000
+[13:04:04.323]    __ap=0x00000000
+[13:04:04.323]    __traceout=0x00000000      (Trace Disabled)
+[13:04:04.323]    __errorcontrol=0x00000000  (Skip Errors="False")
+[13:04:04.323]    __FlashAddr=0x00000000
+[13:04:04.323]    __FlashLen=0x00000000
+[13:04:04.323]    __FlashArg=0x00000000
+[13:04:04.323]    __FlashOp=0x00000000
+[13:04:04.323]    __Result=0x00000000
+[13:04:04.324]    
+[13:04:04.324]    // User-defined
+[13:04:04.324]    DbgMCU_CR=0x00000007
+[13:04:04.324]  </debugvars>
+[13:04:04.324]  
+[13:04:04.324]  <sequence name="DebugDeviceUnlock" Pname="" disable="false" info="">
+[13:04:04.324]    <block atomic="false" info="">
+[13:04:04.324]      Sequence("CheckID");
+[13:04:04.324]        <sequence name="CheckID" Pname="" disable="false" info="">
+[13:04:04.324]          <block atomic="false" info="">
+[13:04:04.325]            __var pidr1 = 0;
+[13:04:04.325]              // -> [pidr1 <= 0x00000000]
+[13:04:04.325]            __var pidr2 = 0;
+[13:04:04.325]              // -> [pidr2 <= 0x00000000]
+[13:04:04.326]            __var jep106id = 0;
+[13:04:04.326]              // -> [jep106id <= 0x00000000]
+[13:04:04.326]            __var ROMTableBase = 0;
+[13:04:04.326]              // -> [ROMTableBase <= 0x00000000]
+[13:04:04.326]            __ap = 0;      // AHB-AP
+[13:04:04.326]              // -> [__ap <= 0x00000000]
+[13:04:04.326]            ROMTableBase = ReadAP(0xF8) & ~0x3;
+[13:04:04.330]              // -> [ReadAP(0x000000F8) => 0xE00FF003]   (__dp=0x00000000, __ap=0x00000000)
+[13:04:04.330]              // -> [ROMTableBase <= 0xE00FF000]
+[13:04:04.330]            pidr1 = Read32(ROMTableBase + 0x0FE4);
+[13:04:04.338]              // -> [Read32(0xE00FFFE4) => 0x000000E4]   (__dp=0x00000000, __ap=0x00000000)
+[13:04:04.338]              // -> [pidr1 <= 0x000000E4]
+[13:04:04.338]            pidr2 = Read32(ROMTableBase + 0x0FE8);
+[13:04:04.344]              // -> [Read32(0xE00FFFE8) => 0x00000008]   (__dp=0x00000000, __ap=0x00000000)
+[13:04:04.344]              // -> [pidr2 <= 0x00000008]
+[13:04:04.344]            jep106id = ((pidr2 & 0x7) << 4 ) | ((pidr1 >> 4) & 0xF);
+[13:04:04.344]              // -> [jep106id <= 0x0000000E]
+[13:04:04.344]          </block>
+[13:04:04.344]          <control if="jep106id != 0x20" while="" timeout="0" info="">
+[13:04:04.345]            // if-block "jep106id != 0x20"
+[13:04:04.345]              // =>  TRUE
+[13:04:04.345]            <block atomic="false" info="">
+[13:04:04.345]              Query(0, "Not a genuine ST Device! Abort connection", 1);
+[13:04:04.345]                // Query(Query_Ok, "Not a genuine ST Device! Abort connection", OK)
+[13:04:05.121]                // => OK
+[13:04:05.121]              Message(2, "Not a genuine ST Device! Abort connection.");
+[13:04:05.124]            </block>
+[13:04:05.124]            // end if-block "jep106id != 0x20"
+[13:04:05.124]          </control>
+[13:04:05.124]        </sequence>
+[13:04:05.124]    </block>
+[13:04:05.125]  </sequence>
+[13:04:05.125]  
